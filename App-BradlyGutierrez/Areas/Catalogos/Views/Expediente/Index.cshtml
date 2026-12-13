@@ -1,0 +1,50 @@
+@{
+    ViewData["Title"] = "Expedientes";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section Estilos {
+    <link rel="stylesheet" href="~/vendor/datatables/dataTables.bootstrap4.min.css" />
+    <link rel="stylesheet" href="~/vendor/datatables/extensiones/css/responsive.dataTables.min.css" />
+    <link rel="stylesheet" href="~/vendor/select2/select2.min.css" />
+}
+
+<div class="card shadow mb-4">
+    <div class="card-header py-3 bg-second-primary"><h4 class="m-0 font-weight-bold text-dark">Expedientes</h4></div>
+    <div class="card-body">
+        <button class="btn btn-success" id="btnNuevo"><i class="fas fa-plus-circle"></i> Nuevo Expediente</button>
+        <hr />
+        <div class="table-responsive"><table class="table table-bordered" id="tbdata" cellspacing="0" style="width:100%">
+            <thead><tr><th>Id</th><th>No. expediente</th><th>Contratación</th><th>Monto adjudicado</th><th>Modalidad</th><th>Fuente</th><th>Estado</th><th>Acciones</th></tr></thead>
+            <tbody></tbody>
+        </table></div>
+    </div>
+</div>
+
+<div class="modal fade" id="modalData" tabindex="-1" role="dialog" aria-hidden="true" data-backdrop="static">
+    <div class="modal-dialog modal-lg" role="document"><div class="modal-content">
+        <div class="modal-header"><h6>Detalle del expediente</h6><button class="close" type="button" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button></div>
+        <div class="modal-body"><form>
+            <input type="hidden" id="txtId" />
+            <div class="form-row">
+                <div class="form-group col-sm-4"><label for="txtNoExpediente">No. expediente</label><input type="text" maxlength="8" class="form-control form-control-sm input-validar" id="txtNoExpediente" /></div>
+                <div class="form-group col-sm-8"><label for="txtNombreContratacion">Nombre de la contratación</label><input type="text" maxlength="150" class="form-control form-control-sm input-validar" id="txtNombreContratacion" /></div>
+            </div>
+            <div class="form-row">
+                <div class="form-group col-sm-4"><label for="txtMontoAdjudicado">Monto adjudicado</label><input type="number" min="0" step="0.01" class="form-control form-control-sm input-validar" id="txtMontoAdjudicado" /></div>
+                <div class="form-group col-sm-4"><label for="cboModalidad">Modalidad de compra</label><select class="form-control form-control-sm input-validar" id="cboModalidad"></select></div>
+                <div class="form-group col-sm-4"><label for="cboFuente">Fuente</label><select class="form-control form-control-sm input-validar" id="cboFuente"></select></div>
+            </div>
+            <div class="form-group"><label for="cboEstado">Estado</label><select class="form-control form-control-sm" id="cboEstado"><option value="true">Activo</option><option value="false">Inactivo</option></select></div>
+        </form></div>
+        <div class="modal-footer"><button class="btn btn-primary btn-sm" type="button" id="btnGuardar">Guardar</button><button class="btn btn-danger btn-sm" type="button" data-dismiss="modal">Cancelar</button></div>
+    </div></div>
+</div>
+
+@section Scripts {
+    <script src="~/vendor/datatables/jquery.dataTables.min.js"></script>
+    <script src="~/vendor/datatables/dataTables.bootstrap4.min.js"></script>
+    <script src="~/vendor/datatables/extensiones/js/dataTables.responsive.min.js"></script>
+    <script src="~/vendor/select2/select2.min.js"></script>
+    <script src="~/js/Areas/Catalogos/Expediente.js"></script>
+}

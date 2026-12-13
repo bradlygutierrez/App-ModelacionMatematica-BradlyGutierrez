@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Aplicacion/Aplicacion.csproj" Id="7209ac2f-1e9d-4d54-b459-df4e3dbc9dbb" />
+  <Project Path="App-BradlyGutierrez/App-BradlyGutierrez.csproj" />
+  <Project Path="Dominio/Dominio.csproj" Id="544cfbaf-e2ad-4b96-8d37-1f286182aeb4" />
+  <Project Path="Infraestructura/Infraestructura.csproj" Id="30e9e24d-eee8-4334-8c43-18717be60235" />
+</Solution>
